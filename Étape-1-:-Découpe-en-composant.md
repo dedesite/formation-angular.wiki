@@ -8,3 +8,5 @@ Pour l'instant tout se trouve dans le fichier `src/app/app.component.html` et il
 
 Le but de cet exercice est de découper notre interface en plusieurs composants (appelés `Component` dans l'univers Angular) réutilisables.
 
+Tâchez de créer les composants tel qu'indiqué sur ce schéma : 
+![découpe en composant](https://raw.githubusercontent.com/dedesite/formation-angular/step-1-component/docs/img/decoupe_component.png)
