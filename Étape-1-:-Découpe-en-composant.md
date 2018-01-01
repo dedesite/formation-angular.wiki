@@ -63,7 +63,7 @@ Ici `rep` est une variable locale de template.
 #### Définition d'une propriété Dom dans le composant
 
 Pour permettre à une propriété d'un composant d'être définie dans sa déclaration Html, il faut utilisé le décorateur `@Input()` comme ceci : 
-```typescript
+```ts
 // Ajout de l'import
 import { Component, Input } from "@angular/core";
 // ...
