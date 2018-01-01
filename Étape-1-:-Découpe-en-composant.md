@@ -80,7 +80,7 @@ Exemple de la déclaration du composant `grapheme.component.ts` (pas besoin d'ut
 ```ts
 @Component({
   selector: "grapheme",
-  // Les {{ }} permettent d’interpréter du code, seul les propriétés interne au composant sont accessibles
+  // Les {{ }} permettent d’interpréter du code, seul les propriétés internes au composant sont accessibles
   template: "{{representation}}",
   styleUrls: ["./grapheme.component.css"]
 })
@@ -88,3 +88,30 @@ Exemple de la déclaration du composant `grapheme.component.ts` (pas besoin d'ut
 
 ### Le `ngFor`
 
+Parfois, on veut répéter plusieurs fois un composant. Par exemple, le composant `word` contient autant de composants `word-grapheme` qu'il y a de [_graphème_](https://fr.wikipedia.org/wiki/Graph%C3%A8me) dans le mot.
+
+Pour cela, on utilise la directive de template [`ngFor`](https://angular.io/guide/template-syntax#ngforof) qui créera autant de composant qu'il y a d'élément concernés par un _Iterable_.
+
+Exemple du composant `word` dans `src/app/word/word.component.html` : 
+```html
+...
+  <div
+    *ngFor="let rep of word.split('')"
+    class="col-1 box">
+    <word-grapheme class="in-box" [representation]="rep"></word-grapheme>
+  </div>
+...
+```
+
+Word est une propriété bindée qui contient le mot à afficher. On fait un `.split('')` pour transformer la `string` en `Array` et ainsi itérer dessus.
+
+On pourra ainsi créer le composant `word` dans `src/app/dication/dictation.component.html` de la sorte : 
+`<word [word]="currentWord"></word>`
+
+Où `currentWord` est pour l'instant défini dans `src/app/dication/dictation.component.ts` : 
+```ts
+...
+export class DictationComponent {
+  currentWord = "pamplemousse";
+...
+```
