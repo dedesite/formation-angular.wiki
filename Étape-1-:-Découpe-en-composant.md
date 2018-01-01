@@ -25,6 +25,28 @@ Ensuite, vous n'avez plus qu'à déplacer le code html de `src/app/app.component
 
 Faites pareil pour le css.
 
+## Héritage de composant
+
+Les composants étant des classes typescript, il est possible de faire de l'héritage.
+Par exemple, les composants `word-grapheme` et `board-grapheme` hérite du composant mère `grapheme`.
+
+Pour faire cela, rien de plus simple, vous n'avez qu'à utiliser le mot clé `extends` et vous pouvez aussi partager des fichiers templates et des css comme cela : 
+```ts
+import { Component } from "@angular/core";
+
+import { GraphemeComponent } from "../grapheme/grapheme.component";
+
+@Component({
+  selector: "word-grapheme",
+  template: "{{representation}}",
+  styleUrls: [
+    "./word-grapheme.component.css",
+    "../grapheme/grapheme.component.css"
+  ]
+})
+export class WordGraphemeComponent extends GraphemeComponent {}
+```
+
 ## Le selecteur `:host`
 
 Certains éléments de l'interface ne contiennent qu'un `div` qui peut s'avérer inutile quand il se transforme en composant, dans ce cas, on peut supprimer le div et rajouter des classes sur le composant lui-même.
@@ -157,4 +179,6 @@ Votre fihier `src/app/dictation/dictation.component.html` devrait ressembler à 
 ```
 
 Et votre fichier `src/app/app.component.html` à ça : 
-`<dictation></dictation>`
+```html
+<dictation></dictation>
+```
