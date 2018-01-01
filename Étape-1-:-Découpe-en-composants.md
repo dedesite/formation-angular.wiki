@@ -182,3 +182,5 @@ Et votre fichier `src/app/app.component.html` à ça :
 ```html
 <dictation></dictation>
 ```
+
+Après avoir fait ce découpage intensif, vous pouvez passer à l'étape suivante.
