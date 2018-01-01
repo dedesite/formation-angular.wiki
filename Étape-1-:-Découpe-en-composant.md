@@ -105,13 +105,56 @@ Exemple du composant `word` dans `src/app/word/word.component.html` :
 
 Word est une propriété bindée qui contient le mot à afficher. On fait un `.split('')` pour transformer la `string` en `Array` et ainsi itérer dessus.
 
-On pourra ainsi créer le composant `word` dans `src/app/dication/dictation.component.html` de la sorte : 
+On pourra ainsi créer le composant `word` dans `src/app/dictation/dictation.component.html` de la sorte : 
 `<word [word]="currentWord"></word>`
 
-Où `currentWord` est pour l'instant défini dans `src/app/dication/dictation.component.ts` : 
+Où `currentWord` est pour l'instant défini dans `src/app/dictation/dictation.component.ts` : 
 ```ts
-...
+// ...
 export class DictationComponent {
   currentWord = "pamplemousse";
-...
+// ...
 ```
+
+## Résultat final
+
+Votre fihier `src/app/dictation/dictation.component.html` devrait ressembler à ça : 
+```html
+<div class="container">
+  <div class="row no-gutters word-row">
+    <div class="col-1">
+      <div class="text-center"><word-img [name]="currentChild"></word-img></div>
+    </div>
+    <div class="col-4"></div>
+    <div class="col-2">
+      <div class="text-center"><word-img [name]="currentWord"></word-img></div>
+    </div>
+    <div class="col-1"></div>
+    <div class="col-1">
+      <icon-button name="grid-two-up"></icon-button>
+    </div>
+    <div class="col-1">
+      <icon-button name="random"></icon-button>
+    </div>
+    <div class="col-2">
+      <reveal-button></reveal-button>
+    </div>
+  </div>
+  <word [word]="currentWord"></word>
+  <div
+    *ngFor="let row of [0, 1, 2]"
+    class="row no-gutters grapheme-row justify-content-center">
+    <div
+      *ngFor="let rep of graphemeRow(row)"
+      class="col-1 box">
+      <board-grapheme class="in-box" [representation]="rep"></board-grapheme>
+    </div>
+  </div>
+  <div class="text-center word-row">
+    <icon-button name="arrow-thick-right" text="Ou, Oi, Eau"></icon-button>
+  </div>
+</div>
+```
+
+Et votre fichier `src/app/app.component.html` à ça : 
+`<dictation></dictation>`
