@@ -77,7 +77,7 @@ export class GraphemeComponent {
 
 Une fois que notre composant contient des propriétés (bindées ou non), on peut les afficher dans son template.
 Exemple de la déclaration du composant `grapheme.component.ts` (pas besoin d'utiliser un fichier html externe vu que le template est minimaliste) : 
-```
+```ts
 @Component({
   selector: "grapheme",
   // Les {{ }} permettent d’interpréter du code, seul les propriétés interne au composant sont accessibles
