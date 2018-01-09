@@ -19,13 +19,71 @@ Tâchez de créer les composants tel qu'indiqué sur ce schéma :
 
 Pour créer un nouveau composant, rien de plus simple, vous pouvez utiliser `angular-cli` ou créer les fichiers manuellement.
 Nous allons utiliser `angular-cli`. Par exemple, pour créer le composant `dictation` qui va être notre composant principal pour cette interface, on va faire : 
+
 `ng g component --spec=false --prefix=false dictation`
 
-`spec=false` permet de préciser que l'on ne souhaite pas de fichier de tests unitaires et `prefix=false` précise que l'on ne souhaite pas de préfixe dans le nom de l'attribut html de notre composant.
+_Note: `spec=false` permet de préciser que l'on ne souhaite pas de fichier de tests unitaires et `prefix=false` précise que l'on ne souhaite pas de préfixe dans le nom de l'attribut html de notre composant._
 
-Ensuite, vous n'avez plus qu'à déplacer le code html de `src/app/app.component.html` spécifique au composant et le mettre dans le fichier html du composant.
+## Déplacement du code Html et CSS
 
-Faites pareil pour le css.
+Ensuite, pour chacun des composants que vous créerez, il faudra déplacer le code Html spécifique à ce composant présent dans `src/app/app.component.html` au sein du fichier Html du nouveau composant.
+
+Et il faudra faire pareil pour le css.
+
+### Exemple
+
+Par exemple, le code qui constituera le composant `icon-button` se trouve dans `src/app/app.component.html` :  
+
+```html
+<!-- du code avant -->
+    <div class="col-1">
+      <button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>
+    </div>
+<!-- du code après -->
+```
+On va d'abord créer le composant avec `angular-cli` : 
+
+`ng g component --spec=false --prefix=false icon-button`
+
+On déplace ensuite le code du `button` dans le fichier `icon-button/icon-button.component.html` : 
+```html
+<button class="btn btn-primary btn-sm"><span class="oi oi-{{name}}"></span>{{text}}</button>
+```
+`name` et `text` constituent des propriétés bindées dont on parle plus bas. Elles nous permettront de pouvoir réutiliser le composant.
+
+Comme nous utilisons déjà les classes css de [bootstrap](https://getbootstrap.com/docs/4.0/components/buttons/) et de [open iconic](https://useiconic.com/open/), nous ne créerons pas de styles CSS spécifiques à ce composant. On peut donc supprimer le fichier `icon-button/icon-button.component.css` qu'`angular-cli` a créé pour nous.
+
+Ensuite, il convient de modifier légèrement le fichier `icon-button/icon-button.component.ts` pour rajouter les propriétés `Input` du composant : 
+```ts
+import { Component, Input } from "@angular/core";
+
+@Component({
+  selector: "icon-button",
+  templateUrl: "./icon-button.component.html",
+  styles: [""]
+})
+export class IconButtonComponent {
+  @Input() name: string;
+  @Input() text: string;
+}
+```
+
+Finalement, on pourra utiliser notre composant dans `dictation/dictation.component.html`
+
+```html
+<div class="col-1">
+  <icon-button name="grid-two-up"></icon-button>
+</div>
+```
+
+Si on veut spécifier son texte, on utilisera la propriété `text` : 
+```html
+<icon-button name="arrow-thick-right" text="Ou, Oi, Eau"></icon-button>
+```
+
+Et voilà, on a maintenant un composant réutilisable !
+
+Bien sûr, ce n'est pas toujours aussi évident et vous allez vous poser des questions à certains moments, les sections suivantes sont là pour vous donner des pistes.
 
 ## Héritage de composant
 
@@ -78,10 +136,12 @@ Cela se fait avec l'aide de ce que l'on appel le ["property binding"](https://an
 
 #### Utilisation côté Html
 
-Quand on passe une propriété statique (uniquement pour les chaînes de caractères) :
+Quand on passe une propriété statique (uniquement pour les chaînes de caractères) : 
+
 `<icon-button name="random"></icon-button>`
 
 Quand on passe une propriété dynamique (lié souvent à une propriété d'un composant ou une variable de template) : 
+
 `<board-grapheme [representation]="rep"></board-grapheme>`
 
 Ici `rep` est une variable locale de template.
@@ -89,6 +149,7 @@ Ici `rep` est une variable locale de template.
 #### Définition d'une propriété Dom dans le composant
 
 Pour permettre à une propriété d'un composant d'être définie dans sa déclaration Html, il faut utilisé le décorateur `@Input()` comme ceci : 
+
 ```ts
 // Ajout de l'import
 import { Component, Input } from "@angular/core";
@@ -102,7 +163,9 @@ export class GraphemeComponent {
 ### L'interpolation
 
 Une fois que notre composant contient des propriétés (bindées ou non), on peut les afficher dans son template.
+
 Exemple de la déclaration du composant `grapheme.component.ts` (pas besoin d'utiliser un fichier html externe vu que le template est minimaliste) : 
+
 ```ts
 @Component({
   selector: "grapheme",
@@ -132,9 +195,11 @@ Exemple du composant `word` dans `src/app/word/word.component.html` :
 Word est une propriété bindée qui contient le mot à afficher. On fait un `.split('')` pour transformer la `string` en `Array` et ainsi itérer dessus.
 
 On pourra ainsi créer le composant `word` dans `src/app/dictation/dictation.component.html` de la sorte : 
+
 `<word [word]="currentWord"></word>`
 
-Où `currentWord` est pour l'instant défini dans `src/app/dictation/dictation.component.ts` : 
+Où `currentWord` est pour l'instant défini dans `src/app/dictation/dictation.component.ts` :
+ 
 ```ts
 // ...
 export class DictationComponent {
@@ -144,7 +209,7 @@ export class DictationComponent {
 
 ## Résultat final
 
-Votre fihier `src/app/dictation/dictation.component.html` devrait ressembler à ça : 
+Votre fichier `src/app/dictation/dictation.component.html` devrait ressembler à ça : 
 ```html
 <div class="container">
   <div class="row no-gutters word-row">
