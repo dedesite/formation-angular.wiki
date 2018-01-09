@@ -18,10 +18,10 @@ Tâchez de créer les composants tel qu'indiqué sur ce schéma :
 ## Création d'un composant
 
 Pour créer un nouveau composant, rien de plus simple, vous pouvez utiliser `angular-cli` ou créer les fichiers manuellement.
-Nous allons utiliser `angular-cli`, exemple, pour créer un composant `dictation` qui va être notre composant principal pour cette interface, on va faire : 
+Nous allons utiliser `angular-cli`. Par exemple, pour créer le composant `dictation` qui va être notre composant principal pour cette interface, on va faire : 
 `ng g component --spec=false --prefix=false dictation`
 
-`spec=false` permet de préciser que l'on ne souhaite pas de fichier de tests unitaires et `prefix=false` précise que l'on ne souhaite pas de préfix dans nos noms de class et dans les noms de composants html créés.
+`spec=false` permet de préciser que l'on ne souhaite pas de fichier de tests unitaires et `prefix=false` précise que l'on ne souhaite pas de préfixe dans le nom de l'attribut html de notre composant.
 
 Ensuite, vous n'avez plus qu'à déplacer le code html de `src/app/app.component.html` spécifique au composant et le mettre dans le fichier html du composant.
 
@@ -29,10 +29,12 @@ Faites pareil pour le css.
 
 ## Héritage de composant
 
-Les composants étant des classes typescript, il est possible de faire de l'héritage.
+Les composants étant des [classes typescript](https://www.typescriptlang.org/docs/handbook/classes.html), il est possible de faire de l'héritage.
+
 Par exemple, les composants `word-grapheme` et `board-grapheme` hérite du composant mère `grapheme`.
 
 Pour faire cela, rien de plus simple, vous n'avez qu'à utiliser le mot clé `extends` et vous pouvez aussi partager des fichiers templates et des css comme cela : 
+
 ```ts
 import { Component } from "@angular/core";
 
@@ -51,9 +53,9 @@ export class WordGraphemeComponent extends GraphemeComponent {}
 
 ## Le selecteur `:host`
 
-Certains éléments de l'interface ne contiennent qu'un `div` qui peut s'avérer inutile quand il se transforme en composant, dans ce cas, on peut supprimer le div et rajouter des classes sur le composant lui-même.
+Certains éléments de l'interface ne contiennent qu'un `div` qui peut s'avérer inutile quand il se transforme en composant, dans ce cas, on peut supprimer le div et rajouter des styles sur le composant lui-même.
 
-Pour ce faire, vous pouvez utiliser le sélecteur css `:host`.
+Pour ce faire, vous pouvez utiliser le sélecteur css [`:host`](https://angular.io/guide/component-styles#host) spécifique à Angular.
 
 Exemple pour le composant `grapheme` : 
 ```css
