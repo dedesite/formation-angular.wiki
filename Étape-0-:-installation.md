@@ -4,7 +4,7 @@ Avant toute chose il convient d'installer les différents outils dont nous auron
 
 Le code source du projet se trouve sur github.
 
-Ouvrez un terminal et placer vos dans un dossier dans lequel vous voulez mettre les exercices.
+Ouvrez un terminal et placer vous dans un dossier dans lequel vous voulez mettre les exercices.
 Puis clonez le dépôt git : 
 
 ```git clone git@github.com:dedesite/formation-angular.git```
@@ -25,7 +25,7 @@ Node est directement livré avec npm, le gestionnaire de paquet spécifique au l
 
 ## Installation d'angular-cli
 
-Afin de créer un projet angular et d'effectuer différentes actions (lancement de tests, création de composants etc.), il est plus que souhaitable de passer par [angular-cli](https://github.com/angular/angular-cli).
+Afin de créer un projet Angular et d'effectuer différentes actions (lancement de tests, création de composants etc.), il est plus que souhaitable de passer par [angular-cli](https://github.com/angular/angular-cli).
 
 Je vous conseille de l'installer de manière globale sur votre machine avec la commande `npm install -g @angular-cli`.
 
@@ -35,7 +35,7 @@ Note 2 : Si vous aviez une trop ancienne version installée, merci de suivre [ce
 
 ## Création du projet
 
-Une fois tous nos outils installés, vous pouvez créer votre premier projet angular au sein du dossier de la formation.
+Une fois tous nos outils installés, vous pouvez créer votre premier projet Angular au sein du dossier de la formation.
 
 ```
 # Veillez à bien vous mettre en dehors du dossier
@@ -43,7 +43,7 @@ cd ..
 ng new formation-angular
 ```
 
-Ca devrait prendre un peu de temps, pas de panique, c'est normal, il y a beaucoup de paquets à télécharger.
+Ça devrait prendre un peu de temps, pas de panique, c'est normal, il y a beaucoup de paquets à télécharger.
 
 Une fois que c'est fini, vous devriez pouvoir lancer votre première appli Angular : 
 ```
@@ -51,6 +51,6 @@ cd formation-angular
 ng serve --open
 ```
 
-Votre navigateur devrait s'ouvrir et vous afficher une page avec le logo d'angular.
+Votre navigateur devrait s'ouvrir à l'adresse `localhost:4200/` et vous afficher une page avec le logo d'Angular.
 
 Si c'est le cas, vous pouvez passer à l'étape suivante.
