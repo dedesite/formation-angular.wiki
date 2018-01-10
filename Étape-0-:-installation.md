@@ -33,7 +33,9 @@ Afin de créer un projet Angular et d'effectuer différentes actions (lancement 
 
 Je vous conseille de l'installer de manière globale sur votre machine avec la commande 
 
-`npm install -g @angular-cli (sous Widows tappez @angular/cli au lieu de @angular-cli)`.
+`npm install -g @angular-cli`
+
+_Note : sous Widows tappez `@angular/cli` au lieu de `@angular-cli`_
 
 Note : si vous avez déjà installé `angular-cli` avant, vérifié qu'il est bien à jour (version 1.6.3 à ce jour). Si ce n'est pas le cas, lancez un 
 
