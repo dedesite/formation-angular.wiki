@@ -9,9 +9,13 @@ Puis clonez le dépôt git :
 
 ```git clone git@github.com:dedesite/formation-angular.git```
 
-Ensuite allez dans le répertoire : `cd formation-angular`.
+Ensuite allez dans le répertoire : 
 
-Et sélectionné la branche `step-0-install` via la commande : `git checkout step-0-install`
+`cd formation-angular`.
+
+Et sélectionné la branche `step-0-install` via la commande : 
+
+`git checkout step-0-install`
 
 ## Installation de Node et npm
 
@@ -27,9 +31,13 @@ Node est directement livré avec npm, le gestionnaire de paquet spécifique au l
 
 Afin de créer un projet Angular et d'effectuer différentes actions (lancement de tests, création de composants etc.), il est plus que souhaitable de passer par [angular-cli](https://github.com/angular/angular-cli).
 
-Je vous conseille de l'installer de manière globale sur votre machine avec la commande `npm install -g @angular-cli`.
+Je vous conseille de l'installer de manière globale sur votre machine avec la commande 
 
-Note : si vous avez déjà installé `angular-cli` avant, vérifié qu'il est bien à jour (version 1.6.3 à ce jour). Si ce n'est pas le cas, lancez un `npm update -g @angular-cli`.
+`npm install -g @angular-cli (sous Widows tappez @angular/cli au lieu de @angular-cli)`.
+
+Note : si vous avez déjà installé `angular-cli` avant, vérifié qu'il est bien à jour (version 1.6.3 à ce jour). Si ce n'est pas le cas, lancez un 
+
+`npm update -g @angular-cli`.
 
 Note 2 : Si vous aviez une trop ancienne version installée, merci de suivre [ce guide](https://github.com/angular/angular-cli#updating-angular-cli) pour mettre à jour
 
