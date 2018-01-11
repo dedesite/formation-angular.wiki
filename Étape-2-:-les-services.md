@@ -418,6 +418,76 @@ export class WordGraphemeService {
   }
 }
 ```
+
+Ensuite le fichier `word/word.model.ts` : 
+```ts
+import { WordGrapheme } from "../word-grapheme/word-grapheme.model";
+
+export class Word {
+  _fileName: string;
+  constructor(private _graphemes: WordGrapheme[]) {
+    this._fileName = this._graphemes.reduce(
+      (fileName, g) => `${fileName}${g.representation}`,
+      ""
+    );
+  }
+
+  get graphemes() {
+    return this._graphemes;
+  }
+
+  get fileName() {
+    return this._fileName;
+  }
+}
+```
+
+et le fichier `word/word.service.ts` qui créer des modèle de type `Word` à partir de la description d'un mot : 
+
+```ts
+import { Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+
+import { Observable } from "rxjs/Observable";
+import { map } from "rxjs/operators";
+
+import { Word } from "./word.model";
+import { WordGrapheme } from "../word-grapheme/word-grapheme.model";
+import { WordGraphemeService } from "../word-grapheme/word-grapheme.service";
+
+type wordsDesc = {
+  words: string[][];
+};
+
+@Injectable()
+export class WordService {
+  constructor(
+    private wordGraphemeService: WordGraphemeService,
+    private http: HttpClient
+  ) {}
+
+  private createWordFromDescription(wordDesc) {
+    const wordGr: WordGrapheme[] = [];
+
+    for (let desc of wordDesc) {
+      wordGr.push(this.wordGraphemeService.createFromDescription(desc));
+    }
+    return new Word(wordGr);
+  }
+  getWords(): Observable<Word[]> {
+    return this.http.get<wordsDesc>("/assets/data/words-fr.json").pipe(
+      map(data => {
+        return data.words.map(wordDesc => {
+          return this.createWordFromDescription(wordDesc);
+        });
+      })
+    );
+  }
+}
+```
+
+_Notez l'utilisation de la librairie RxJs qui converti en sorte de "super Promise" le résultat d'une requète Http_
+
 ##### Exercice
 
 Modifiez les composants `grapheme`, `board-grapheme` et `word-grapheme` afin qu'ils prennent en propriété `@Input` non plus une `string` `representation` mais un `Grapheme` qui a une propriété `representation`.
