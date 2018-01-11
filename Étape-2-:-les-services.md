@@ -338,3 +338,31 @@ Une lettre peut aussi être muette alors on la décrira avec un `_` à la fin. E
 
 Encore une fois, on a un format de fichier simple à écrire et transporter mais il faut pouvoir transformer son contenu en instance de type `Word` que l'on va créer.
 
+##### Exercice
+
+Modifiez les composants `grapheme`, `board-grapheme` et `word-grapheme` afin qu'ils prennent en propriété `@Input` non plus une `string` `representation` mais un `Grapheme` qui a une propriété `representation`.
+
+Le type du `grapheme` du composant `word-grapheme` doit être `WordGraheme` et non simplement `Grapheme`.
+`word-grapheme` doit maintenant aussi avoir son propre template car le grapheme du mot ne doit s'afficher que si la propriété `isFound` est vraie, comme cela : 
+
+```html
+<div *ngIf="grapheme.isFound">{{grapheme.representation}}</div>
+```
+
+Pour que cela fonctionne, vous devez aussi modifier le composant `word` afin que le type de sa propriété `word` soit `Word` et non plus `string`.
+
+Le composant `dictation` doit quand à lui récupérer les mots grâce au `WordService` dans `ngOnInit` de cette manière :
+```ts
+this.wordService.getWords().subscribe(words => {
+  this.words = words;
+  this.setRandomCurrentWord();
+});
+```
+
+Voici le code de la fonction `setRandomCurrentWord` : 
+```ts
+setRandomCurrentWord() {
+  const pos = Math.floor(Math.random() * this.words.length);
+  this.currentWord = this.words[pos];
+} 
+```
