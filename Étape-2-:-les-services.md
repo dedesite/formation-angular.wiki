@@ -338,6 +338,86 @@ Une lettre peut aussi être muette alors on la décrira avec un `_` à la fin. E
 
 Encore une fois, on a un format de fichier simple à écrire et transporter mais il faut pouvoir transformer son contenu en instance de type `Word` que l'on va créer.
 
+Créez le fichier `word-grapheme/word-grapheme.model.ts` : 
+```ts
+import { Grapheme, GraphemeType } from "../grapheme/grapheme.model";
+
+export class WordGrapheme extends Grapheme {
+  constructor(
+    graphemeType: GraphemeType,
+    // a word grapheme has only one phonem
+    phonem: string,
+    representation: string,
+    private _isMute: boolean = false,
+    private _isFound: boolean = false
+  ) {
+    super(graphemeType, [phonem], representation);
+    if (this._isMute) this.color = "grey";
+  }
+
+  get isFound() {
+    return this._isFound;
+  }
+}
+```
+
+Puis le fichier `word-grapheme/word-grapheme.service.ts` : 
+```ts
+import { Injectable } from "@angular/core";
+
+import {
+  GraphemeService,
+  LanguageGraphemes
+} from "../grapheme/grapheme.service";
+import { GraphemeType } from "../grapheme/grapheme.model";
+import { WordGrapheme } from "../word-grapheme/word-grapheme.model";
+
+@Injectable()
+export class WordGraphemeService {
+  graphemes: LanguageGraphemes;
+
+  constructor(private graphemeService: GraphemeService) {
+    this.graphemes = this.graphemeService.getGraphemes();
+  }
+
+  private getWordGraphemeType(description) {
+    if (description.length > 1 && !description.includes("_")) {
+      return GraphemeType.complex;
+    }
+    const isVowel = this.graphemes.vowels.some(
+      v => v.representation === description.charAt(0)
+    );
+    return isVowel ? GraphemeType.vowel : GraphemeType.consonant;
+  }
+
+  // graphems that sounds differently contains a '_'
+  // and the second part is the phonem
+  // Note that muted words don't have phonems
+  private getWordGraphemePhonem(description) {
+    return description.split("_").pop();
+  }
+
+  // graphems that sounds differently contains a '_'
+  // and the first part is their representation
+  private getWordGraphemeRepresentation(description) {
+    return description.split("_").shift();
+  }
+
+  // Muted graphems ends with a '_' (ie 'e_' for graine)
+  private isMuted(description) {
+    return description.endsWith("_");
+  }
+
+  createFromDescription(description) {
+    return new WordGrapheme(
+      this.getWordGraphemeType(description),
+      this.getWordGraphemePhonem(description),
+      this.getWordGraphemeRepresentation(description),
+      this.isMuted(description)
+    );
+  }
+}
+```
 ##### Exercice
 
 Modifiez les composants `grapheme`, `board-grapheme` et `word-grapheme` afin qu'ils prennent en propriété `@Input` non plus une `string` `representation` mais un `Grapheme` qui a une propriété `representation`.
