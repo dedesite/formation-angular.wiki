@@ -110,12 +110,42 @@ Si on veut spécifier son texte, on utilisera la propriété `text` :
 ```html
 <icon-button name="arrow-thick-right" text="Ou, Oi, Eau"></icon-button>
 ```
-
 Et voilà, on a maintenant un composant réutilisable !
 
-Bien sûr, ce n'est pas toujours aussi évident et vous allez vous poser des questions à certains moments, les sections suivantes sont là pour vous donner des pistes.
+Bien sûr, ce n'est pas toujours aussi évident et vous allez vous poser des questions à certains moments, les sections suivantes sont là pour vous donner des pistes. La section "Rappel sur le templating" tout à la fin peut aussi vous être utile.
+
+### Un mot sur le "property binding" 
+
+Comme on cherche à créer des composants réutilisables (c'est le cas de `icon-button`), il nous faut un moyen pour les paramétrer.
+
+Cela se fait avec l'aide de ce que l'on appel le ["property binding"](https://angular.io/guide/template-syntax#property-binding--property-), c'est une extension des [propriétés DOM](https://angular.io/guide/template-syntax#html-attribute-vs-dom-property) qui permet de passer des propriétés d'un composant parent à un composant enfant.
 
 ## Autres composants
+
+### `reveal-button`
+
+`reveal-button` est simplement une sous-classe de `icon-button` avec l'icone `eye` utilisé par défaut et une `width` à `100%`.
+
+Pour donner une valeur par défaut à `name`, il suffit simplement de faire ça dans la définition de classe : 
+```ts
+// ... code avant
+export class RevealButtonComponent extends IconButtonComponent {
+  name = "eye";
+}
+```
+
+Après, il aura un comportement spécifique et permettra d'afficher la solution en cliquant sur le bouton. 
+
+### `rounded-img`
+
+`rounded-img` est un composant aussi simple que `icon-button`. Il prend un paramètre `name` qui est le nom de l'image à afficher.
+
+Vous ne devriez pas avoir de mal à le créer.
+
+### `word-img`
+
+Pour l'instant, `word-img` dérive de `rounded-img` , utilise ses templates et ses classes CSS et ne fait rien de plus.
+Après, ce sera un composant plus complexe qui permet d'écouter le mot en question quand on clique dessus.
 
 ### `grapheme`, `word-grapheme` et `board-grapheme`
 
@@ -142,20 +172,12 @@ import { GraphemeComponent } from "../grapheme/grapheme.component";
 })
 export class WordGraphemeComponent extends GraphemeComponent {}
 ```
-Il sera par la suite possible de jouer des sons en cliquant sur les `grapheme` et de déplacer les `board-grapheme` (draggable) 
+Il sera par la suite possible de jouer des sons en cliquant sur les `grapheme` et de glisser (draggable) 
+les `board-grapheme` et de les deposer (droppable) sur les `word-grapheme`. Mais nous verrons ça plus tard.
 
-### `word`
+#### Le selecteur `:host`
 
-### `word-img`
-
-### `rounded-img`
-
-### `reveal-button`
-
-
-## Le selecteur `:host`
-
-Certains éléments de l'interface ne contiennent qu'un `div` qui peut s'avérer inutile quand il se transforme en composant, dans ce cas, on peut supprimer le div et rajouter des styles sur le composant lui-même.
+Certains éléments de l'interface (comme le composant `grapheme`) ne contiennent qu'un `div` qui peut s'avérer inutile quand il se transforme en composant, dans ce cas, on peut supprimer le div et rajouter des styles sur le composant lui-même.
 
 Pour ce faire, vous pouvez utiliser le sélecteur css [`:host`](https://angular.io/guide/component-styles#host) spécifique à Angular.
 
@@ -169,74 +191,24 @@ Exemple pour le composant `grapheme` :
   height: 95%;
 }
 ```
+### `word`
 
-## Le templating
+Le composant `word` doit contenir plusieurs `word-grapheme`. On doit pouvoir lui passer un mot (pour l'instant une simple chaîne de caractère) via des propriétés DOM `@Input()` et pour chaque graphème du mots, il créera un comoposant `word-grapheme`.
 
-### Le "property binding" 
-
-Comme on cherche à créer des composants réutilisables (c'est le cas de `grapheme`), il nous faut un moyen pour les paramétrer.
-
-Cela se fait avec l'aide de ce que l'on appel le ["property binding"](https://angular.io/guide/template-syntax#property-binding--property-), c'est une extension des [propriétés DOM](https://angular.io/guide/template-syntax#html-attribute-vs-dom-property) qui permet de passer des propriétés d'un composant parent à un composant enfant.
-
-#### Utilisation côté Html
-
-Quand on passe une propriété statique (uniquement pour les chaînes de caractères) : 
-
-`<icon-button name="random"></icon-button>`
-
-Quand on passe une propriété dynamique (lié souvent à une propriété d'un composant ou une variable de template) : 
-
-`<board-grapheme [representation]="rep"></board-grapheme>`
-
-Ici `rep` est une variable locale de template.
-
-#### Définition d'une propriété Dom dans le composant
-
-Pour permettre à une propriété d'un composant d'être définie dans sa déclaration Html, il faut utilisé le décorateur `@Input()` comme ceci : 
-
-```ts
-// Ajout de l'import
-import { Component, Input } from "@angular/core";
-// ...
-export class GraphemeComponent {
-  // Déclaration d'une propriété Dom "representation"
-  @Input() representation: string;
-}
-```
-
-### L'interpolation
-
-Une fois que notre composant contient des propriétés (bindées ou non), on peut les afficher dans son template.
-
-Exemple de la déclaration du composant `grapheme.component.ts` (pas besoin d'utiliser un fichier html externe vu que le template est minimaliste) : 
-
-```ts
-@Component({
-  selector: "grapheme",
-  // Les {{ }} permettent d’interpréter du code, seul les propriétés internes au composant sont accessibles
-  template: "{{representation}}",
-  styleUrls: ["./grapheme.component.css"]
-})
-```
-
-### Le `ngFor`
-
-Parfois, on veut répéter plusieurs fois un composant. Par exemple, le composant `word` contient autant de composants `word-grapheme` qu'il y a de [_graphème_](https://fr.wikipedia.org/wiki/Graph%C3%A8me) dans le mot.
-
-Pour cela, on utilise la directive de template [`ngFor`](https://angular.io/guide/template-syntax#ngforof) qui créera autant de composant qu'il y a d'élément concernés par un _Iterable_.
+Pour cela, on utilise la directive de template [`ngFor`](https://angular.io/guide/template-syntax#ngforof) qui créera autant de composant qu'il y a d'éléments concernés par un _Iterable_.
 
 Exemple du composant `word` dans `src/app/word/word.component.html` : 
 ```html
-...
+  <!-- code avant le ngFor -->
   <div
     *ngFor="let rep of word.split('')"
     class="col-1 box">
     <word-grapheme class="in-box" [representation]="rep"></word-grapheme>
   </div>
-...
+  <!-- code après !-->
 ```
 
-Word est une propriété bindée qui contient le mot à afficher. On fait un `.split('')` pour transformer la `string` en `Array` et ainsi itérer dessus.
+`word` est une propriété bindée déclarée dans `word/word.component.ts` qui contient le mot à afficher. On fait un `.split('')` pour transformer la `string` en `Array` et ainsi itérer dessus.
 
 On pourra ainsi créer le composant `word` dans `src/app/dictation/dictation.component.html` de la sorte : 
 
@@ -250,10 +222,9 @@ export class DictationComponent {
   currentWord = "pamplemousse";
 // ...
 ```
-
 ## Résultat final
 
-Votre fichier `src/app/dictation/dictation.component.html` devrait ressembler à ça : 
+Après la création de tous ces composants, votre fichier `src/app/dictation/dictation.component.html` devrait ressembler à ça : 
 ```html
 <div class="container">
   <div class="row no-gutters word-row">
@@ -291,9 +262,51 @@ Votre fichier `src/app/dictation/dictation.component.html` devrait ressembler à
 </div>
 ```
 
-Et votre fichier `src/app/app.component.html` à ça : 
+Après avoir fait ce découpage intensif, vous pouvez passer à l'étape suivante.
+
+## Rappel sur le templating
+
+#### Utilisation côté Html
+
+Quand on passe une propriété statique (uniquement pour les chaînes de caractères) : 
+
 ```html
-<dictation></dictation>
+<icon-button name="random"></icon-button>
 ```
 
-Après avoir fait ce découpage intensif, vous pouvez passer à l'étape suivante.
+Quand on passe une propriété dynamique (lié souvent à une propriété d'un composant ou une variable de template) : 
+
+```html
+<board-grapheme [representation]="rep"></board-grapheme>
+```
+
+Ici `rep` est une variable locale de template.
+
+#### Définition d'une propriété Dom dans le composant
+
+Pour permettre à une propriété d'un composant d'être définie dans sa déclaration Html, il faut utilisé le décorateur `@Input()` comme ceci : 
+
+```ts
+// Ajout de l'import
+import { Component, Input } from "@angular/core";
+// ...
+export class GraphemeComponent {
+  // Déclaration d'une propriété Dom "representation"
+  @Input() representation: string;
+}
+```
+
+### L'interpolation
+
+Une fois que notre composant contient des propriétés (bindées ou non), on peut les afficher dans son template.
+
+Exemple de la déclaration du composant `grapheme.component.ts` (pas besoin d'utiliser un fichier html externe vu que le template est minimaliste) : 
+
+```ts
+@Component({
+  selector: "grapheme",
+  // Les {{ }} permettent d’interpréter du code, seul les propriétés internes au composant sont accessibles
+  template: "{{representation}}",
+  styleUrls: ["./grapheme.component.css"]
+})
+```
