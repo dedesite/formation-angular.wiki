@@ -292,8 +292,36 @@ export class GraphemeService {
     return graphemes;
   }
 }
-
 ```
+
+La fonction `getGraphemes` récupère les graphèmes décris dans le fichier `graphemes-fr.ts` et les transforme en instances de type `Grapheme`, elle renvoi un objet de type `LanguageGraphemes`.
+
+Veillez à modifier le fichier `app.module.ts` afin qu'il inclut `GraphemeService` dans les `providers`.
+
+##### Exercice
+
+En utilisant `GraphemeService` dans le composant `dictation`, vous récupérerez les graphèmes à l'initialisation du composant dans la fonction `ngOnInit` qui doit être déjà déclaré si vous avez utilisé `angular-cli` pour généré le fichier.
+
+Vous transformerez ainsi la variable `boardGraphemes` qui était jusqu'ici de type `string[]` par une variable de type `Grapheme[]` et dont le contenu est l'ensemble des voyelles et des consonnes.
+
+```ts
+// Code à mettre dans le ngOnInit après l'appel à getGraphemes()
+this.boardGraphemes = [
+  ...this.graphemes.vowels,
+  ...this.graphemes.consonants
+];
+```
+
+Maintenant, il faut modifier cette partie du fichier `dictation.component.html` pour utiliser la propriété `representation` des graphèmes : 
+```html
+<div
+  *ngFor="let rep of graphemeRow(row)"
+  class="col-1 box">
+  <board-grapheme class="in-box" [representation]="rep"></board-grapheme>
+</div>
+```
+Vous devriez voir à nouveau les lettres s'afficher.
+
 ### Données distantes
 #### `WordService`
 
