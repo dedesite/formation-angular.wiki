@@ -118,4 +118,85 @@ Pour cela on va encore créer des services et aussi créé des classes que l'on 
 
 Nos service de données renverrons des instances de ces modèles.
 
+### Données locales
+#### `GraphemeService`
+
+Les graphèmes d'une langue sont fixes, inutile donc de permettre leur édition par l'utilisateur (en tout cas pour le moment).
+
+J'ai donc créé un fichier `grapheme-fr.ts` qui contient tous les graphèmes représentant les voyelles, les consonnes et les phonèmes complexes (ou, on, etc.) ainsi que les graphèmes qui peuvent avoir plusieurs sons (le "e" par exemple peut se prononcer de plusieurs manières) : 
+
+```ts
+export const GRAPHEMES = {
+  vowels: ["a", "â", "e", "é", "è", "ê", "i", "ï", "î", "o", "u", "y"],
+  consonants: [
+    "b",
+    "c",
+    "ç",
+    "d",
+    "f",
+    "g",
+    "h",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "v",
+    "w",
+    "x",
+    "z"
+  ],
+  complexes: [
+    "ou",
+    "ai",
+    "ei",
+    "er",
+    "ed",
+    "et",
+    "ette",
+    "en",
+    "an",
+    "on",
+    "tion",
+    "oi",
+    "oin",
+    "ch",
+    "ph",
+    "gu",
+    "qu",
+    "eau",
+    "au",
+    "ain",
+    "in",
+    "un",
+    "ein",
+    "ien",
+    "œu",
+    "eu",
+    "ill",
+    "euil",
+    "ail",
+    "eil",
+    "eille"
+  ],
+  multipleSoundsGraphemes: {
+    e: ["e", "è", "é"],
+    c: ["c", "s"],
+    g: ["g", "j"],
+    s: ["s", "z"],
+    x: ["x", "ks", "s"],
+    o: ["o", "ô"],
+    w: ["w", "v"]
+  }
+};
+```
+
+### Données distantes
+#### `WordService`
+
 
