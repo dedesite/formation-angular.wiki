@@ -325,4 +325,16 @@ Vous devriez voir à nouveau les lettres s'afficher.
 ### Données distantes
 #### `WordService`
 
+Les mots présents dans l'application, ont quand à eux vocation à pouvoir être administrer par l'utilisateur.
+Il convient donc d'utiliser un service distant.
+
+Pour des raisons de simplicité, nous allons dans un premier temps utiliser un fichier `.json` statique au lieu de données dynamiques renvoyées par un serveur web.
+
+Sauvegarder [le fichier json présent sur github](https://raw.githubusercontent.com/dedesite/formation-angular/ca991ef9ce03c0a83df07efde5999a3d199dfebb/src/assets/data/words-fr.json) et enregistrez le dans `src/assets/data/words-fr.json`.
+
+Dans ce fichier, un mot est représenté par un tableau de `string`, si la lettre représentée ne correspond au phonème, alors on peut préciser le phonème à utiliser en la précédent d'un `_`. Ex : le `g` de `étagère` se prononce `j`, alors on décrira la lettre comme ça `g_j`.
+
+Une lettre peut aussi être muette alors on la décrira avec un `_` à la fin. Ex: le `e` de `balle` s'écrit `e_`
+
+Encore une fois, on a un format de fichier simple à écrire et transporter mais il faut pouvoir transformer son contenu en instance de type `Word` que l'on va créer.
 
