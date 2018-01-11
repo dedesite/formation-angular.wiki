@@ -351,9 +351,10 @@ Le type du `grapheme` du composant `word-grapheme` doit être `WordGraheme` et n
 
 Pour que cela fonctionne, vous devez aussi modifier le composant `word` afin que le type de sa propriété `word` soit `Word` et non plus `string`.
 
-Le composant `dictation` doit quand à lui récupérer les mots grâce au `WordService` dans `ngOnInit` de cette manière :
+Le composant `dictation` doit quand à lui récupérer les mots grâce au `WordService` (qu'il faudra importer et injecter) dans `ngOnInit` de cette manière :
 ```ts
 this.wordService.getWords().subscribe(words => {
+  // Veillez à bien déclarer words avec le type Word[]
   this.words = words;
   this.setRandomCurrentWord();
 });
@@ -365,4 +366,10 @@ setRandomCurrentWord() {
   const pos = Math.floor(Math.random() * this.words.length);
   this.currentWord = this.words[pos];
 } 
+```
+
+**Attention : maintenant que `currentWord` est défini de manière asynchrone, il n'est pas toujours disponible pour la vue et on peut donc se retrouver avec des erreurs de template, veillez à bien mettre l'instruction `ngIf` suivante pour tous les composants qui utilisent `currentWord`.**
+
+```html
+<word *ngIf="currentWord" [word]="currentWord"></word>
 ```
