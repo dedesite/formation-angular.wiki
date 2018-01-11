@@ -119,13 +119,8 @@ Bien sûr, ce n'est pas toujours aussi évident et vous allez vous poser des que
 
 ### `grapheme`, `word-grapheme` et `board-grapheme`
 
-### `word`
+Dans cette application, les enfants manipulent des [_graphèmes_](https://fr.wikipedia.org/wiki/Graph%C3%A8me). Ils serait bien d'avoir une classe générique qui décrit comment on rend un graphème puis des composants qui spécifient `grapheme` et qui ont une couleur différentes et par la suite des fonctionnalités en plus.
 
-### `word-img`
-
-### `rounded-img`
-
-### `reveal-button`
 Les composants étant des [classes typescript](https://www.typescriptlang.org/docs/handbook/classes.html), il est possible de faire de l'héritage.
 
 Par exemple, les composants `word-grapheme` et `board-grapheme` hérite du composant mère `grapheme`.
@@ -147,6 +142,16 @@ import { GraphemeComponent } from "../grapheme/grapheme.component";
 })
 export class WordGraphemeComponent extends GraphemeComponent {}
 ```
+Il sera par la suite possible de jouer des sons en cliquant sur les `grapheme` et de déplacer les `board-grapheme` (draggable) 
+
+### `word`
+
+### `word-img`
+
+### `rounded-img`
+
+### `reveal-button`
+
 
 ## Le selecteur `:host`
 
