@@ -109,7 +109,7 @@ Puis modifiez ou créez le template (en copiant celui de `rounded-img`) de la so
 
 Testez, vous devrez entendre le son du mot !
 
-## GraphemeService
+## Services de données
 
 Avant de jouer des sons partout, nous devons récupérer la base de données de graphèmes et de mots.
 
