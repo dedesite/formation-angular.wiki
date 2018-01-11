@@ -53,3 +53,58 @@ export class SoundService {
 
 ```
 
+## Les `providers`
+
+Pour qu'il soit possible d'utiliser un service dans un composant ou au sein d'un module Angular, il faut le déclarer dans la liste des [`providers`](https://angular.io/guide/providers) d'une classe ou d'un module.
+
+Comme nous voulons pouvoir l'utiliser dans toute notre application, nous allons déclarer `SoundService` dans le module principal de notre application, à savoir `app.module.ts`.
+
+Il suffit juste de l'importer : 
+```ts
+//...
+import { SoundService } from "./sound/sound.service";
+//...
+```
+
+Et de le rajouter à la liste des `providers` : 
+```ts
+  providers: [
+    SoundService
+  ]
+```
+
+Ainsi, toutes les classes du module pourront utiliser le service via l'injection de dépendance.
+
+## Premier essai
+
+Afin de tester notre service, nous allons l'utiliser dans le composant `word-img`. Je vous avais dis qu'on doit pouvoir cliquer sur le mot et entendre son son.
+
+Pour le test, nous utiliserons un mot écrit statiquement dans le template, après ça sera dynamique.
+
+Prenez le fichier mp3 que vous voulez parmi [cette liste](https://github.com/dedesite/formation-angular/tree/step-3-directive/src/assets/sounds/words) et placer le dans un dossier `src/assets/sounds/words` que vous créerez pour l'occasion.
+
+Maintenant, importez `SoundService` dans `word-img/word-img.component.ts` et modifiez le `constructor` de `WordImgComponent` de la sorte : 
+
+```ts
+  constructor(private soundService: SoundService) {
+    super();
+  }
+```
+Cette écriture particulière vous permet de [déclarer une variable privée directement depuis le constructeur](http://www.typescriptlang.org/docs/handbook/classes.html#parameter-properties) d'une classe c'est pratique pour éviter à avoir à déclarer des paramètres qui ne servent qu'à initialiser des propriétés.
+
+Angular créé automatiquement les instances de `WordImgComponent` pour nous et fournit une instance de `SoundService` au constructeur. Très pratique !
+
+Ensuite, ajoutez une fonction qui sera appelée sur l'événement `click` du bouton qui joue le son de votre mot : 
+```ts
+  playWordSound() {
+    this.soundService.playSound("words/lemotquevousavezchoisi");
+  }
+```
+
+Puis modifiez ou créez le template (en copiant celui de `rounded-img`) de la sorte : 
+
+```ts
+<img (click)="playWordSound()" src="assets/img/{{name}}.jpg" class="img-fluid rounded-circle img-thumbnail rounded-img">
+```
+
+Testez, vous devrez entendre le son du mot !
