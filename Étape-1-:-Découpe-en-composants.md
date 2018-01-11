@@ -39,39 +39,48 @@ Un dossier `dictation` a été créé dans `src/app` avec :
   * Un fichier `dictation.component.html` qui contient le _template html_ du composant (la vue)
   * Un fichier `dictation.component.css` qui contiendra les éventuelles classes CSS propres aux composants.
 
+Le fichier `src/app/app.module.ts` a aussi été modifié pour permettre l'utilisation du composant `<dictation>` dans les templates de notre application.
 
+Pour l'instant, le composant `DictationComponent` va contenir tout ce que le composant `AppComponent` contenait.
 
-## Déplacement du code Html et CSS
+Il suffit donc de prendre le code de `app.component.html`, `app.component.css` et de le déplacé dans les fichiers de `dictation`.
 
-Ensuite, pour chacun des composants que vous créerez, il faudra déplacer le code Html spécifique à ce composant présent dans `src/app/app.component.html` au sein du fichier Html du nouveau composant.
+Il ne vous reste plus qu'à modifier `app.component.html` et le tour est joué !
 
-Et il faudra faire pareil pour le css.
+```html
+<!-- Code à mettre an app.component.html -->
+<dictation></dictation>
+```
 
-### Exemple
+### Un autre composant simple : `icon-button`
 
-Par exemple, le code qui constituera le composant `icon-button` se trouve dans `src/app/app.component.html` :  
+On aimerait mettre dans un composant à part, le code suivant qui est utilisé plusieurs fois dans `src/app/app.component.html` avec des classes d’icône différentes et parfois du texte :  
 
 ```html
 <!-- du code avant -->
-    <div class="col-1">
-      <button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>
-    </div>
+  <button class="btn btn-primary btn-sm"><span class="oi oi-random"></span></button>
 <!-- du code après -->
 ```
-On va d'abord créer le composant avec `angular-cli` : 
+Nous allons appelé ce composant `icon-button`.
+
+On va d'abord le créer avec `angular-cli` : 
 
 `ng g component --spec=false --prefix=false icon-button`
 
-On déplace ensuite le code du `button` dans le fichier `icon-button/icon-button.component.html` : 
+On déplace ensuite le code du `button` dans le fichier `icon-button/icon-button.component.html` en le modifiant légèrement : 
+
 ```html
 <button class="btn btn-primary btn-sm"><span class="oi oi-{{name}}"></span>{{text}}</button>
 ```
+
 `name` et `text` constituent des propriétés bindées dont on parle plus bas. Elles nous permettront de pouvoir réutiliser le composant.
 
 Comme nous utilisons déjà les classes css de [bootstrap](https://getbootstrap.com/docs/4.0/components/buttons/) et de [open iconic](https://useiconic.com/open/), nous ne créerons pas de styles CSS spécifiques à ce composant. On peut donc supprimer le fichier `icon-button/icon-button.component.css` qu'`angular-cli` a créé pour nous.
 
-Ensuite, il convient de modifier légèrement le fichier `icon-button/icon-button.component.ts` pour rajouter les propriétés `Input` du composant : 
+Ensuite, il convient de modifier légèrement le fichier `icon-button/icon-button.component.ts` pour rajouter des propriétés bindées au composant via la directive `@Input()` : 
+
 ```ts
+// Noté l'import du symbole Input
 import { Component, Input } from "@angular/core";
 
 @Component({
@@ -80,6 +89,9 @@ import { Component, Input } from "@angular/core";
   styles: [""]
 })
 export class IconButtonComponent {
+  // Tout comme la @Component, il s'agit de directives qui sont des fonctions
+  // appelées au moment de la déclaration. Il faut bien appeler `@Input()`
+  // sans oublier les parenthèses.
   @Input() name: string;
   @Input() text: string;
 }
@@ -94,6 +106,7 @@ Finalement, on pourra utiliser notre composant dans `dictation/dictation.compone
 ```
 
 Si on veut spécifier son texte, on utilisera la propriété `text` : 
+
 ```html
 <icon-button name="arrow-thick-right" text="Ou, Oi, Eau"></icon-button>
 ```
@@ -102,8 +115,17 @@ Et voilà, on a maintenant un composant réutilisable !
 
 Bien sûr, ce n'est pas toujours aussi évident et vous allez vous poser des questions à certains moments, les sections suivantes sont là pour vous donner des pistes.
 
-## Héritage de composant
+## Autres composants
 
+### `grapheme`, `word-grapheme` et `board-grapheme`
+
+### `word`
+
+### `word-img`
+
+### `rounded-img`
+
+### `reveal-button`
 Les composants étant des [classes typescript](https://www.typescriptlang.org/docs/handbook/classes.html), il est possible de faire de l'héritage.
 
 Par exemple, les composants `word-grapheme` et `board-grapheme` hérite du composant mère `grapheme`.
