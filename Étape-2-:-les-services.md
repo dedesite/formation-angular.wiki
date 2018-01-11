@@ -373,3 +373,22 @@ setRandomCurrentWord() {
 ```html
 <word *ngIf="currentWord" [word]="currentWord"></word>
 ```
+
+Enfin il ne nous reste plus qu'à rajouter un appel à la fonction `setRandomWord` sur l'événement `click` du bouton random et tout est bon.
+
+## Des sons partout
+
+### Avant tout : récupérer les sons
+
+Vous trouverez la liste de tous les sons dans le repertoire `src/assets/sounds` de la prochaine branche `step-3-directive`. Commitez votre travail, faites un `git checkout step-3-directive`, copier le dossier `sounds` ailleurs dans votre disque dur. Faites à nouveau un `git checkout step-2-service` et coller le dossier `sounds` dans `src/assets`.
+
+### Exercice
+
+Si vous en avez le temps et le courage, vous pouvez modifier le composant `word-img` afin qu'il joue le son du mot courant et prennent en paramètre non plus une `string` mais un `Word`.
+
+Vous pouvez aussi modifier le composant `grapheme` pour qu'il joue le phonem du `grapheme` sur l'événement `mousedown` (et pas `click` pour que le son se joue même quand on fait un glisser/déposer).
+
+
+## A venir
+
+Pour l'instant, le mot ne s'affiche plus car les graphèmes ne sont pas trouvés. Dans la prochaine étape, nous allons rajouter les fonctionnalités de glisser/déposer pour pouvoir vraiment utiliser notre application.
