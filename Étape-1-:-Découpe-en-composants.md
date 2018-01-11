@@ -10,19 +10,36 @@ Pour l'instant tout se trouve dans le fichier `src/app/app.component.html` et il
 
 Le but de cet exercice est de découper notre interface en plusieurs composants (appelés `Component` dans l'univers Angular) réutilisables.
 
-Tâchez de créer les composants tel qu'indiqué sur ce schéma : 
+Vous pouvez vous baser sur ce schéma pour déterminer le nom des composants et comment les découper : 
 
 **typo : ce n'est pas bord-grapheme mais board-grapheme** 
 ![découpe en composant](https://raw.githubusercontent.com/dedesite/formation-angular/step-1-component/docs/img/decoupe_component.png)
 
-## Création d'un composant
+## Mes premiers composants
 
 Pour créer un nouveau composant, rien de plus simple, vous pouvez utiliser `angular-cli` ou créer les fichiers manuellement.
-Nous allons utiliser `angular-cli`. Par exemple, pour créer le composant `dictation` qui va être notre composant principal pour cette interface, on va faire : 
+Pour l'exercice nous allons utiliser `angular-cli` qui fait une partie du travail à notre place.
+
+Afin de vous aider à démarrer, voici le détail de la création des deux premiers composants, à vous de faire le reste en autonomie. Bien sûr, l'entraide entre stagiaires est la bienvenue et je suis là pour répondre aux questions.
+
+### Composant principal : Dictation
+
+Pour l'instant, l'application n'a qu'un seul composant et il s'agit de `AppComponent`. Par convention, c'est le nom donné au composant qui contient les autres composants de l'application.
+
+Notre application ne va pas avoir qu'un seul écran, il convient donc de déplacer l'interface de dictée (_dication_ en anglais) dans un composant à part.
+
+Créons ce composant à l'aide d'`angular-cli` : 
 
 `ng g component --spec=false --prefix=false dictation`
 
 _Note: `spec=false` permet de préciser que l'on ne souhaite pas de fichier de tests unitaires et `prefix=false` précise que l'on ne souhaite pas de préfixe dans le nom de l'attribut html de notre composant._
+
+Un dossier `dictation` a été créé dans `src/app` avec : 
+  * Un fichier `dictation.component.ts` qui contiendra la classe TypeScript de notre composant
+  * Un fichier `dictation.component.html` qui contient le _template html_ du composant (la vue)
+  * Un fichier `dictation.component.css` qui contiendra les éventuelles classes CSS propres aux composants.
+
+
 
 ## Déplacement du code Html et CSS
 
