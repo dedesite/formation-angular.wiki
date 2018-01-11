@@ -123,7 +123,7 @@ Nos service de données renverrons des instances de ces modèles.
 
 Les graphèmes d'une langue sont fixes, inutile donc de permettre leur édition par l'utilisateur (en tout cas pour le moment).
 
-J'ai donc créé un fichier `grapheme-fr.ts` qui contient tous les graphèmes représentant les voyelles, les consonnes et les phonèmes complexes (ou, on, etc.) ainsi que les graphèmes qui peuvent avoir plusieurs sons (le "e" par exemple peut se prononcer de plusieurs manières) : 
+Créez un fichier `src/app/grapheme/grapheme-fr.ts` qui contient tous les graphèmes représentant les voyelles, les consonnes et les phonèmes complexes (ou, on, etc.) ainsi que les graphèmes qui peuvent avoir plusieurs sons (le "e" par exemple peut se prononcer de plusieurs manières) : 
 
 ```ts
 export const GRAPHEMES = {
@@ -194,6 +194,51 @@ export const GRAPHEMES = {
     w: ["w", "v"]
   }
 };
+```
+
+Ces données sont contenues directement dans les sources de l'application et ne nécessiteront donc pas d'appel asynchrone à un service distant.
+
+Ce fichier représente des "données brutes" faciles à éditer que le service `GraphemeService` transformera en modèle de type `Grapheme` utilisable dans notre application.
+
+Voici le code de la classe `Grapheme` à mettre dans le fichier `grapheme/grapheme.model.ts`
+
+```ts
+export enum GraphemeType {
+  vowel,
+  consonant,
+  complex
+}
+
+export class Grapheme {
+  protected color: string;
+
+  constructor(
+    private graphemeType: GraphemeType,
+    //A grapheme can represent sevral phonems
+    //ie : the letter "e" in french
+    private phonems: string[],
+    private _representation: string
+  ) {
+    switch (this.graphemeType) {
+      case GraphemeType.vowel:
+        this.color = "blue";
+        break;
+      case GraphemeType.consonant:
+        this.color = "red";
+        break;
+      case GraphemeType.complex:
+        this.color = "green";
+        break;
+      default:
+        this.color = "blue";
+        break;
+    }
+  }
+
+  get representation() {
+    return this._representation;
+  }
+}
 ```
 
 ### Données distantes
