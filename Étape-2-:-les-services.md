@@ -1,4 +1,4 @@
-# Introduction
+# Les services
 
 Dans Angular, quasiment tout ce qui n'est pas un `Component`, une `Directive` (voir étape suivante) ou un `Module` est un `Service`.
 
@@ -19,9 +19,9 @@ Nous en rajouterons d'autres plus tard mais ceux-là sont incontournable.
 
 Commençons par coder le service des sons car c'est le plus facile.
 
-# SoundService
+## SoundService
 
-## angular-cli
+### angular-cli
 
 Comme pour les components, il est possible de génerer un service avec l'aide d'`angular-cli` (voir la [documentation](https://github.com/angular/angular-cli/wiki/generate-service) pour plus d'info).
 
@@ -29,7 +29,7 @@ Comme pour les components, il est possible de génerer un service avec l'aide d'
 
 L'outil nous génère simplement un fichier nommé `sound/sound.service.ts` contenant une classe avec le décorateur [`@Injectable`](https://angular.io/guide/dependency-injection#injectable) qui marque la classe comme pouvant être utilisée pour l'injection de dépendance. Tout service doit être déclaré comme tel.
 
-## `playSound`
+### `playSound`
 
 La seule fonction que notre service va contenir est la fonction `playSound` qui prend un nom de fichier (sans l'extension qui sera tout le temps `.mp3` pour une compatibilité avec tous les navigateurs), qui va créer une objet javascript [`Audio`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLAudioElement) avec le nom de fichier et le jouer.
 
@@ -53,7 +53,7 @@ export class SoundService {
 
 ```
 
-## Les `providers`
+### Les `providers`
 
 Pour qu'il soit possible d'utiliser un service dans un composant ou au sein d'un module Angular, il faut le déclarer dans la liste des [`providers`](https://angular.io/guide/providers) d'une classe ou d'un module.
 
@@ -75,7 +75,7 @@ Et de le rajouter à la liste des `providers` :
 
 Ainsi, toutes les classes du module pourront utiliser le service via l'injection de dépendance.
 
-## Premier essai
+### Premier essai
 
 Afin de tester notre service, nous allons l'utiliser dans le composant `word-img`. Je vous avais dis qu'on doit pouvoir cliquer sur le mot et entendre son son.
 
@@ -108,3 +108,14 @@ Puis modifiez ou créez le template (en copiant celui de `rounded-img`) de la so
 ```
 
 Testez, vous devrez entendre le son du mot !
+
+## GraphemeService
+
+Avant de jouer des sons partout, nous devons récupérer la base de données de graphèmes et de mots.
+
+
+Pour cela on va encore créer des services et aussi créé des classes que l'on suffixera `model.ts` mais qui ne sont pas des composants spécifique à Angular (ce sont de simple classes TypeScript). Ces modèles décrivent la structure de donnée des éléments manipulés et fournissent parfois quelques fonctions utiles pour manipuler ces données (getter/setter, parsing).
+
+Nos service de données renverrons des instances de ces modèles.
+
+
