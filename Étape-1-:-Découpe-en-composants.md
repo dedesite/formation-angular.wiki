@@ -51,6 +51,7 @@ Il ne vous reste plus qu'à modifier `app.component.html` et le tour est joué !
 <!-- Code à mettre an app.component.html -->
 <dictation></dictation>
 ```
+_Note : tous nos composants seront écrit en suivant [les guides de style définies pour Angular](https://angular.io/guide/styleguide)._
 
 ### Un autre composant simple : `icon-button`
 
