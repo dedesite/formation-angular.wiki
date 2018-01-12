@@ -29,7 +29,7 @@ Commençons par coder le service des sons car c'est le plus facile.
 
 Comme pour les components, il est possible de génerer un service avec l'aide d'`angular-cli` (voir la [documentation](https://github.com/angular/angular-cli/wiki/generate-service) pour plus d'info).
 
-`ng g service --spec=false sound`
+`ng g service --spec=false --flat=false sound`
 
 L'outil nous génère simplement un fichier nommé `sound/sound.service.ts` contenant une classe avec le décorateur [`@Injectable`](https://angular.io/guide/dependency-injection#injectable) qui marque la classe comme pouvant être utilisée pour l'injection de dépendance. Tout service doit être déclaré comme tel.
 
