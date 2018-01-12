@@ -1,5 +1,8 @@
 # Les services
 
+Avant de commencer, commitez votre travail sur la branche `step-1-component`, puis mettez vous sur la branche `step-2-service` via : 
+`git checkout step-2-service`
+
 Dans Angular, quasiment tout ce qui n'est pas un `Component`, une `Directive` (voir étape suivante) ou un `Module` est un `Service`.
 
 Un `Service` est une classe `@Injectable()` qui rend un service comme son nom l'indique.
