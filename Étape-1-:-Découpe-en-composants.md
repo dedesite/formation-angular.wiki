@@ -54,7 +54,7 @@ Il ne vous reste plus qu'à modifier `app.component.html` et le tour est joué !
 
 ### Un autre composant simple : `icon-button`
 
-On aimerait mettre dans un composant à part, le code suivant qui est utilisé plusieurs fois dans `src/app/app.component.html` avec des classes d’icône différentes et parfois du texte :  
+On aimerait mettre dans un composant à part, le code suivant qui est utilisé plusieurs fois dans `src/app/dictation.component.html` avec des classes d’icône différentes et parfois du texte :  
 
 ```html
 <!-- du code avant -->
