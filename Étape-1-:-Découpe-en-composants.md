@@ -134,7 +134,13 @@ export class RevealButtonComponent extends IconButtonComponent {
 }
 ```
 
-Après, il aura un comportement spécifique et permettra d'afficher la solution en cliquant sur le bouton. 
+Après, il aura un comportement spécifique et permettra d'afficher la solution en cliquant sur le bouton.
+
+**Attention** : assurez-vous de bien avoir importé `IconButtonComponent` de cette manière : 
+
+```ts
+import { IconButtonComponent } from "../icon-button/icon-button.component";
+```
 
 ### `rounded-img`
 
