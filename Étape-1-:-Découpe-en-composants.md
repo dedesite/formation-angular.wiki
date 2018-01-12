@@ -152,7 +152,7 @@ On peut donc par exemple faire ça :
 @Component({
   selector: "reveal-button",
   templateUrl: "../icon-button/icon-button.component.html",
-  styleUrls: ["./icon-button.component.css", "./reveal-button.component.css"]
+  styleUrls: ["../icon-button/icon-button.component.css", "./reveal-button.component.css"]
 })
 ```
 
