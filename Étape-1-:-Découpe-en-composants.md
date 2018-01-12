@@ -142,6 +142,20 @@ Après, il aura un comportement spécifique et permettra d'afficher la solution 
 import { IconButtonComponent } from "../icon-button/icon-button.component";
 ```
 
+#### Utilisation du template et des classes css d'un autre composant
+
+Il est possible d'emprunter le template et les classes CSS d'un autre composant en les référençant lors de la déclaration du composant via la directive `@Component`.
+
+On peut donc par exemple faire ça : 
+
+```ts
+@Component({
+  selector: "reveal-button",
+  templateUrl: "../icon-button/icon-button.component.html",
+  styleUrls: ["./icon-button.component.css", "./reveal-button.component.css"]
+})
+```
+
 ### `rounded-img`
 
 `rounded-img` est un composant aussi simple que `icon-button`. Il prend un paramètre `name` qui est le nom de l'image à afficher.
@@ -151,6 +165,7 @@ Vous ne devriez pas avoir de mal à le créer.
 ### `word-img`
 
 Pour l'instant, `word-img` dérive de `rounded-img` , utilise ses templates et ses classes CSS et ne fait rien de plus.
+
 Après, ce sera un composant plus complexe qui permet d'écouter le mot en question quand on clique dessus.
 
 ### `grapheme`, `word-grapheme` et `board-grapheme`
