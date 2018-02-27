@@ -68,16 +68,6 @@ this.el.nativeElement.classList.add("drag-src");
 e.dataTransfer.effectAllowed = "move";
 e.dataTransfer.setData("text", JSON.stringify(this.data));
 ```
-A ce stade, vous devriez déjà pouvoir utiliser votre directive.
-
-Pour tester, modifiez le fichier `board-grapheme.component.html` pour le transformer en `draggable`.
-Rajouter l'appel à la directive dans les propriétés du `div` : 
-
-```ts
-appDraggable [data]="grapheme"
-```
-
-Testez votre application, les graphèmes de l'alphabet devrait être déplaçables !
 
 ### `dragend`
 
@@ -89,6 +79,19 @@ Voici son contenu :
 e.preventDefault();
 this.el.nativeElement.classList.remove("drag-src");
 ```
+### Utilisation
+
+Votre directive doit maintenant être fonctionnelle.
+
+Pour tester, créez le fichier `board-grapheme.component.html` qui reprend le template de `grapheme.component.html`.
+Pour le transformer en `draggable` rajouter l'appel à la directive dans les propriétés du `div` : 
+
+```ts
+appDraggable [data]="grapheme"
+```
+
+Testez votre application, les graphèmes de l'alphabet devrait être déplaçables !
+
 
 ## DroppableDirective
 
@@ -98,7 +101,7 @@ Pour palier à ce problème nous allons créer la directive `droppable` :
 
 `ng g directive --flat=true --spec=false draggable`
 
-Et déplacez là à côté de sa consoeur dans le dossier `src/app/dnd`.
+Et déplacez là à côté de sa consœur dans le dossier `src/app/dnd`.
 
 
 ### Imports
@@ -153,3 +156,55 @@ A besoin de l'événement natif.
     e.dataTransfer.dropEffect = "move";
     return false;
 ```
+### Utilisation
+
+Le composant `word-grapheme` doit être `droppable`, rajoutons cette propriété au `div` dans `word-grapheme.component.html` : 
+
+```html
+appDroppable (dropped)="onDrop($event, grapheme)"
+```
+
+Il faut maintenant créer la fonction `onDrop` dans `word-grapheme.component.ts` pour gérer le drop.
+
+```ts
+onDrop(droppedGrapheme: any, wordGrapheme: WordGrapheme) {
+    if (droppedGrapheme._representation === wordGrapheme.representation) {
+      wordGrapheme.isFound = true;
+      this.soundService.playSound("juste").then(() => {
+        this.founded.emit(wordGrapheme);
+      });
+    } else {
+      this.soundService.playSound("faux");
+    }
+}
+```
+
+Notez que `droppedGrapheme` est de type `any`, ceci est dut au fait qu'il a été transformé en `JSON` et qu'il n'y a pas de moyen évident de caster un objet `JSON` en instance de classe TypeScript. En tout cas, je n'en ai pas trouvé.
+
+On accède donc aux propriétés privées de manière peu orthodoxe mais ça fonctionne :).
+
+Pour que ce code fonctionne, il faut rajouter un setter sur `isFound` dans `word.grapheme.model.ts` : 
+
+```ts
+  set isFound(found) {
+    this._isFound = found;
+  }
+```
+
+Et rajouter un événement dans `word-grapheme.component.ts` : 
+
+```ts
+@Output() founded: EventEmitter<WordGrapheme> = new EventEmitter();
+```playPho
+
+Voilà, on a deux belles directives qui fonctionnent.
+
+Vous pouvez passer à l'étape suivante ou tenter d'aller plus loin :).
+
+## Pour aller plus loin
+
+Nos directives fonctionnent, en revanche, quand une lettre est trouvée, il faudrait qu'elle apparaisse dans le mot.
+
+Puis aussi, il faudrait que lorsque toutes les lettres sont trouvées, le son du mot soit joué et après qu'un nouveau mot soit choisi aléatoirement.
+
+Vous pouvez vous amuser à modifier le code de l'application, notamment `word-grapheme.component.html` , `word.model.ts`, `word.component.ts`, `word.component.html` et d'autres.
