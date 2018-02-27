@@ -81,3 +81,14 @@ Testez votre application, les graphèmes de l'alphabet devrait être déplaçabl
 
 ### `dragend`
 
+Rajoutez maintenant un listener sur l'événement `dragend`, lui aussi a besoin de l'événement natif.
+
+Voici son contenu : 
+
+```ts
+e.preventDefault();
+this.el.nativeElement.classList.remove("drag-src");
+```
+
+## DroppableDirective
+
