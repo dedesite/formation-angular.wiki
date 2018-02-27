@@ -16,7 +16,7 @@ Pour cela, utilisons encore une fois `ng-cli` :
 
 `ng g directive --flat=true --spec=false draggable`
 
-Afin de mieux s'organiser, nous déplacerons le fichier `draggable.directive.ts` dans un dossier `dnd` que nous allons créer dans `src/app`.
+Afinng g directive --flat=true --spec=false draggable de mieux s'organiser, nous déplacerons le fichier `draggable.directive.ts` dans un dossier `dnd` que nous allons créer dans `src/app`.
 
 Modifiez le fichier `app.module.ts` en conséquence.
 
@@ -92,3 +92,64 @@ this.el.nativeElement.classList.remove("drag-src");
 
 ## DroppableDirective
 
+A quoi ça sert de pouvoir déplacer des éléments si on ne peut pas les déposer ?
+
+Pour palier à ce problème nous allons créer la directive `droppable` : 
+
+`ng g directive --flat=true --spec=false draggable`
+
+Et déplacez là à côté de sa consoeur dans le dossier `src/app/dnd`.
+
+
+### Imports
+
+`DroppableDirective` a besoin de `ElementRef` et `HostListener` comme `draggableDirective`, mais par contre, elle ne prendra pas de données en `Input` mais émettra un événement quand un élément des droppé dessus. Il faut donc rajouté `Output` et `EventEmitter` dans les imports.
+
+### Déclaration de l'événement `dropped`
+
+Via le décorateur `@Output`, déclaré un événement `dropped` comme cela : 
+
+```ts
+@Output() dropped: EventEmitter<any> = new EventEmitter();
+```
+
+### Injection des dépendances
+
+`DroppableDirective` a aussi besoin d'une référence sur l'élément DOM. Faites comme pour `DraggableDirective` et déclarer une propriété privée `el` dans le constructeur.
+
+### Gestion des événements
+
+Ci dessous, le code de tous les listeners à déclarer via `@HostListener`.
+
+#### drop
+
+A besoin de l'événement natif : 
+```ts
+    e.preventDefault();
+    this.el.nativeElement.classList.remove("over");
+    let data = JSON.parse(e.dataTransfer.getData("text"));
+    this.dropped.emit(data);
+    return false;
+```
+
+#### dragenter
+
+```ts
+this.el.nativeElement.classList.add("over");
+```
+
+#### dragleave
+
+```ts
+this.el.nativeElement.classList.remove("over");
+```
+
+#### dragover
+
+A besoin de l'événement natif.
+
+```ts
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+    return false;
+```
