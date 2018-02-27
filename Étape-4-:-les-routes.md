@@ -9,7 +9,13 @@ La navigation dans une application angular ne se fait pas comme dans un site web
 Lorsque l'on clique sur un lien ou un bouton qui est défini comme étant une `route`, l'événement `click` est intercepté par angular qui change lui même l'url du navigateur et charge la vue correspondante mais sans recharger le navigateur, c'est le principe d'une "Single Page Application".
 
 Dans cet exercice, nous allons très succinctement mettre en place des routes dans notre application.
+import { NgModule }             from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
 
+@NgModule({
+  exports: [ RouterModule ]
+})
+export class AppRoutingModule {}
 Nous rajouterons des routes plus complexes dans l'étape d'après sur les formulaires.
 
 ## `DashboardComponent`
@@ -62,3 +68,90 @@ import { RouterModule, Routes } from '@angular/router';
 })
 export class AppRoutingModule {}
 ```
+
+C'est grâce à ce module importé dans le module principal de notre application que nous allons pouvoir gérer nos routes.
+
+### Ajout des routes
+
+Il faut dire à Angular quel composant créer en fonction de la route sur laquelle on se trouve.
+Pour l'instant, on veut simplement 2 route : 
+* Celle qui correspond au chemin `/` et qui charge le composant `dashboard`
+* Celle qui correspond au chemin `/dictation` et qui charge le composant `dictation`
+
+Il faut donc importer ces 2 composants dans `app-routing.module.ts` : 
+
+```ts
+import { DashboardComponent } from "./dashboard/dashboard.component";
+import { DictationComponent } from "./dictation/dictation.component";
+```
+
+Et créer les routes dans une variable comme ceci : 
+```ts@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+const routes: Routes = [
+  { path: "", component: DashboardComponent },
+  { path: "dictation", component: DictationComponent }
+];
+```
+Il faut ensuite modifier la déclaration du module comme ceci : 
+
+```ts
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+```
+
+### `<router-outlet>`
+
+Afin de charger dynamiquement le contenu principal de l'application, il faut remplacer l'appel au composant `dashboard` dans `app.component.html` par l'utilisation d'une directive `router-outlet` qui va automatiquement choisir quel composant charger en fonction de la route.
+
+Mettez donc ça dans `app.component.html` : 
+
+```html
+<router-outlet></router-outlet>
+```
+
+### Test
+
+Pour tester que cela marche, allez manuellement à l'adresse `localhost:4200/dictation`, vous devriez voir apparaitre le tableau de dictée !
+
+### Des liens !
+
+Comme dit en introduction, il serait chouette de pouvoir cliquer sur la photo de l'enfant pour afficher la dictée.
+
+Il est possible de transformer un élément DOM en "lien de route" via la directive `routerLink`.
+
+Modifier le fichier `dashboard.component.html` comme suit : 
+```html
+<rounded-img name="child" routerLink="/dictation"></rounded-img>
+```
+
+Et voilà, ça fonctionne ! Magique non ?
+
+### Retour arrière
+
+Une fois dans la dictée, il pourrait être bien de revenir en arrière.
+
+Il faut pour cela modifier le fichier `dictation.component.ts` et importer la classe Location : 
+```ts
+import { Location } from "@angular/common";
+```
+
+Puis l'injecté en propriété privée dans le constructeur : 
+```ts
+private location: Location
+```
+
+Pour revenir en arrière on peut utiliser la fonction `back()` : 
+```ts
+this.location.back()
+```
+
+Rajoutez un bouton dans le composant `dictation` qui permet de revenir en arrière quand on clique dessus.
+
+Pour l'instant c'est fini pour les route !
+
+Vous pouvez passer à l'étape suivante.
