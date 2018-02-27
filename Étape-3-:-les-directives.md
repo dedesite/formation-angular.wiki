@@ -195,7 +195,7 @@ Et rajouter un événement dans `word-grapheme.component.ts` :
 
 ```ts
 @Output() founded: EventEmitter<WordGrapheme> = new EventEmitter();
-```playPho
+```
 
 Voilà, on a deux belles directives qui fonctionnent.
 
