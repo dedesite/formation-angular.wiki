@@ -207,4 +207,4 @@ Nos directives fonctionnent, en revanche, quand une lettre est trouvée, il faud
 
 Puis aussi, il faudrait que lorsque toutes les lettres sont trouvées, le son du mot soit joué et après qu'un nouveau mot soit choisi aléatoirement.
 
-Vous pouvez vous amuser à modifier le code de l'application, notamment `word-grapheme.component.html` , `word.model.ts`, `word.component.ts`, `word.component.html` et d'autres.
+Vous pouvez vous amuser à modifier le code de l'application, notamment `word-grapheme.component.html` , `word.model.ts`, `word.component.ts`, `word.component.html` et d'autres pour réaliser ces quelques tâches.
