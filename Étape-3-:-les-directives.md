@@ -1,8 +1,8 @@
-# Les directives
-
 Avant de commencer, commitez votre travail sur la branche `step-2-service`, puis mettez vous sur la branche `step-3-directive` via :
 
 `git checkout step-3-directive`
+
+# Les directives
 
 C'est bien de pouvoir écouter le son des phonèmes en cliquant dessus mais c'est tout de même mieux si on peut les déplacer pour trouver des mots !
 
