@@ -135,7 +135,7 @@ Et voilà, ça fonctionne ! Magique non ?
 
 Une fois dans la dictée, il pourrait être bien de revenir en arrière.
 
-Il faut pour cela modifier le fichier `dictation.component.ts` et importer la classe Location : 
+Il faut pour cela modifier le fichier `dictation.component.ts` et importer la module Location : 
 ```ts
 import { Location } from "@angular/common";
 ```
