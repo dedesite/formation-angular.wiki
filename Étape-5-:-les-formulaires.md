@@ -30,7 +30,8 @@ Vous pouvez télécharger sa dernière version
 [ici](https://raw.githubusercontent.com/dedesite/formation-angular/step-6/server.js),
 vous n'avez qu'à mettre ce fichier à la racine du projet.
 
-Ce serveur doit être lancé dans un autre processus à part via la commande :
+Ce serveur doit être lancé dans un autre processus à part via la commande : 
+
 `node server.js`
 
 Comme il est ouvert sur un port différent, il faut créer un fichier
