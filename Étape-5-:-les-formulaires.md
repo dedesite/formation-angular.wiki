@@ -179,7 +179,7 @@ Modifiez `child.component.html` comme suit :
 ```html
 <form #childForm="ngForm">
 <!--Contenu du formulaire-->
-<button [disabled]="!childForm.form.valid" type="submit">
+<button [disabled]="!childForm.form.valid" type="submit">Créer</button>
 ```
 
 La propriété `disabled` du bouton est maintenant liée à la validité du
