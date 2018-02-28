@@ -9,13 +9,6 @@ La navigation dans une application angular ne se fait pas comme dans un site web
 Lorsque l'on clique sur un lien ou un bouton qui est défini comme étant une `route`, l'événement `click` est intercepté par angular qui change lui même l'url du navigateur et charge la vue correspondante mais sans recharger le navigateur, c'est le principe d'une "Single Page Application".
 
 Dans cet exercice, nous allons très succinctement mettre en place des routes dans notre application.
-import { NgModule }             from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
-
-@NgModule({
-  exports: [ RouterModule ]
-})
-export class AppRoutingModule {}
 Nous rajouterons des routes plus complexes dans l'étape d'après sur les formulaires.
 
 ## `DashboardComponent`
