@@ -257,6 +257,12 @@ Maintenant rajoutez une propriété privée `childService` dans le constructeur 
 
 Vous n'avez plus qu'à appeler la fonction `addChild` dans le `onSubmit`.
 
+```ts
+    this.childService.addChild(this.child).subscribe(child => {
+      // Chose à faire après avoir créé le compte
+    });
+```
+
 Une fois le compte créé, il faudrait pouvoir revenir en arrière pour le voir
 apparaître sur le `dashboard`. Nous avons déjà vu comment faire cela. Je vous
 laisse le faire.
