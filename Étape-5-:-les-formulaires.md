@@ -57,8 +57,8 @@ un test en allant sur :
 
 ## Premier formulaire
 
-Notre application n'a pas d'autentification et est faite pour être utilisé dans
-un contexte scolaire de maternelle avec une professeur et des élèves.
+Notre application n'a pas d'autentification et est faite pour être utilisée dans
+un contexte scolaire de maternelle avec un professeur et des élèves.
 
 L'administration est directement accessible depuis le dashboard.
 
@@ -81,7 +81,7 @@ créez donc un composant `child`.
 Maintenant ajoutez une route `child` dans `app-route.module.ts` qui est lié à
 `ChildComponent`.
 
-Testez votre bouton, votre composant doit apparaitre.
+Testez votre bouton, votre composant doit apparaître.
 
 ### Template
 
@@ -168,8 +168,8 @@ Essayez de modifier le champs Nom de votre formulaire, sympa non ?
 
 #### Validation
 
-La directive `ngForm` nous permet de créer une _variable de template_ qui
-représente le formulaire courant et qui permet par exemple de déterminer s'il
+La directive [`ngForm`](https://angular.io/api/forms/NgForm) nous permet de créer une _variable de template_ qui
+représente le formulaire courant et qui permet, entre autre, de déterminer s'il
 est valide ou non.
 
 Modifiez `child.component.html` comme suit :
@@ -261,8 +261,8 @@ laisse le faire.
 
 ### Mise à jour du dashboard
 
-Quand on rajoute un compte, cela le `dashboard` n'est pas mis à jour et pour
-cause, il est complétement statique.
+Quand on rajoute un compte, le `dashboard` n'est pas mis à jour et pour
+cause, il est complètement statique.
 
 Modifiez le composant `dashboard` (le fichier `.html` et le `.ts`) pour qu'il
 affiche la liste des comptes renvoyée par l'API `children`.
