@@ -22,13 +22,13 @@ Modifiez le fichier `app.module.ts` en conséquence.
 
 ### Imports
 
-Nous devons pouvoir passer des données à notre élément draggable, il nous faudra donc importer la classe `Input`.
+Nous devons pouvoir passer des données à notre élément draggable, il nous faudra donc importer le module `Input`.
 
-Afin d'ajouter la propriété `draggable` sur l'élément DOM, nous allons avoir besoin de la classe `ElementRef`.
+Afin d'ajouter la propriété `draggable` sur l'élément DOM, nous allons avoir besoin de le module `ElementRef`.
 
-Et finalement, pour écouter sur les différents événements de l'élément, nous utiliseront la classe `HostListener`.
+Et finalement, pour écouter sur les différents événements de l'élément, nous utiliseront le module `HostListener`.
 
-Ces trois classes se trouvent dans `@angular/core`, ajoutez-les aux imports du fichier `draggable.directive.ts`.
+Ces trois modules se trouvent dans `@angular/core`, ajoutez-les aux imports du fichier `draggable.directive.ts`.
 
 ### Champs input
 
