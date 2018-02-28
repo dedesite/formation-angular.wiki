@@ -68,7 +68,9 @@ Pour accéder au formulaire de création du compte enfant, nous allons d'abord
 rajouter un bouton dans `dashboard.component.html` :
 
 ```html
-<div class="col-1 text-center"><icon-button name="plus" routerLink="/child"></icon-button></div>
+<div class="col-1 text-center">
+  <icon-button name="plus" routerLink="/child"></icon-button>
+</div>
 ```
 
 Remarquez le `routerLink` qui pointe vers une route encore inexistante.
@@ -283,7 +285,11 @@ Essayez de créer de toute pièce un composant `level-selector` que l'on
 utiliserait ainsi dans `child.component.html` :
 
 ```html
- <level-selector [level]="child.level" (levelChange)="onLevelUpdate($event)" id="level" name="level"></level-selector>
+ <level-selector 
+  [level]="child.level" 
+  (levelChange)="onLevelUpdate($event)"
+  id="level" name="level">
+</level-selector>
 ```
 
 Je vous laisse chercher. N'hésitez pas à demander si vous êtes bloqué :).
