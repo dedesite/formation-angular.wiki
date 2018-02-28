@@ -6,7 +6,7 @@ Avant de commencer, commitez votre travail sur la branche `step-2-service`, puis
 
 C'est bien de pouvoir écouter le son des phonèmes en cliquant dessus mais c'est tout de même mieux si on peut les déplacer pour trouver des mots !
 
-Dans cette étape, nous allons créer des _directives_ angular pour rendre un élément DOM `draggable` ou `dropable`.
+Dans cette étape, nous allons créer des _directives_ angular pour rendre un élément DOM `draggable` ou `droppable`.
 
 ## DraggableDirective
 
