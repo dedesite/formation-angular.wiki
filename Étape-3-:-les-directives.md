@@ -99,7 +99,7 @@ A quoi ça sert de pouvoir déplacer des éléments si on ne peut pas les dépos
 
 Pour palier à ce problème nous allons créer la directive `droppable` : 
 
-`ng g directive --flat=true --spec=false draggable`
+`ng g directive --flat=true --spec=false droppable`
 
 Et déplacez là à côté de sa consœur dans le dossier `src/app/dnd`.
 
