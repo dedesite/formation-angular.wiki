@@ -116,7 +116,7 @@ Maintenant créons un premier formulaire statique dans `child.component.html` :
         required>>
   </p>
   <button type="submit">Créer</button>
-</form>;
+</form>
 ```
 
 Notez qu'il est important de renseigner l'attribut `name`, c'est grâce à
