@@ -48,8 +48,9 @@ config suivante :
 ```
 
 Ensuite, pour dire à angular que vous souhaitez utiliser cette configuration,
-vous devez passer un argument à votre commande `ng serve` : `ng serve
---proxy-config proxy.conf.json`
+vous devez passer un argument à votre commande `ng serve` : 
+
+`ng serve --proxy-config proxy.conf.json`
 
 Vous devriez maintenant pouvoir appeler votre api depuis le navigateur, faites
 un test en allant sur :
