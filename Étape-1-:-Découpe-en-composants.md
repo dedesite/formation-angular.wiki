@@ -86,8 +86,7 @@ import { Component, Input } from "@angular/core";
 
 @Component({
   selector: "icon-button",
-  templateUrl: "./icon-button.component.html",
-  styles: [""]
+  templateUrl: "./icon-button.component.html"
 })
 export class IconButtonComponent {
   // Tout comme la @Component, il s'agit de directives qui sont des fonctions
