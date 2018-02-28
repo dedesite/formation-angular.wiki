@@ -78,11 +78,8 @@ import { DashboardComponent } from "./dashboard/dashboard.component";
 import { DictationComponent } from "./dictation/dictation.component";
 ```
 
-Et créer les routes dans une variable comme ceci : 
-```ts@NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
-})
+Et créer les routes dans une variable comme ceci en dessous des imports : 
+```ts
 const routes: Routes = [
   { path: "", component: DashboardComponent },
   { path: "dictation", component: DictationComponent }
