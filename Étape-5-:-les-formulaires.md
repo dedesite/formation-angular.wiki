@@ -113,7 +113,7 @@ Maintenant créons un premier formulaire statique dans `child.component.html` :
     <input type="text" placeholder="Louane"
         id="name"
         name="name"
-        required>>
+        required>
   </p>
   <button type="submit">Créer</button>
 </form>
